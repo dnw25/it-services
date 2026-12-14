@@ -41,8 +41,8 @@ komunikat „Formularz jest chwilowo niedostępny”.
 Tag Google włącza się tylko po ustawieniu zmiennych. Bez nich strona nie ładuje kodu Google i nie pokazuje banera cookies.
 
 1. Google Ads → Cele → Konwersje → Nowe działanie → Witryna → konwersja „Wysłanie formularza potencjalnego klienta”, skonfigurowana ręcznie kodem.
-2. Z instrukcji tagu skopiuj identyfikator `AW-…` oraz wartość `send_to` (`AW-…/etykieta`).
-3. Railway → **Variables**: `PUBLIC_GOOGLE_TAG_ID=AW-…` i `PUBLIC_GOOGLE_ADS_CONVERSION=AW-…/etykieta` → **Deploy**.
+2. Z instrukcji tagu skopiuj identyfikator tagu (`GTM-…` albo `AW-…`), a z fragmentu zdarzenia konwersji wartość `send_to` (`AW-…/etykieta`).
+3. Railway → **Variables**: `PUBLIC_GOOGLE_TAG_ID=GTM-…` (lub `AW-…`) i `PUBLIC_GOOGLE_ADS_CONVERSION=AW-…/etykieta` → **Deploy**.
 
 Kod Google ładuje się dopiero po kliknięciu „Akceptuję” w banerze (Consent Mode v2, domyślnie wszystko odrzucone). Po udanym wysłaniu formularza strona wysyła zdarzenie konwersji i `generate_lead`. Polityka prywatności sama pokazuje akapit o cookies Google, gdy tag jest ustawiony.
 

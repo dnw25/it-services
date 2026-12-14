@@ -25,10 +25,12 @@ import { googleTagId, googleAdsConversion } from '../data/site';
       loaded = true;
       var s = document.createElement('script');
       s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(tagId);
+      // Nowy tag Google ma identyfikator GTM-…, starszy AW-… lub G-….
+      var isGtm = tagId.indexOf('GTM-') === 0;
+      s.src = 'https://www.googletagmanager.com/' + (isGtm ? 'gtm.js' : 'gtag/js') + '?id=' + encodeURIComponent(tagId);
       document.head.appendChild(s);
       gtag('js', new Date());
-      gtag('config', tagId);
+      if (!isGtm) gtag('config', tagId);
     }
     var saved = localStorage.getItem(KEY);
     if (saved) apply(saved); else bar.hidden = false;
