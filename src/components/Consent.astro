@@ -1,0 +1,52 @@
+---
+import { googleTagId, googleAdsConversion } from '../data/site';
+---
+{googleTagId && (
+  <div class="consent-bar" id="consent-bar" hidden role="region" aria-label="Pliki cookies">
+    <p>Strona używa plików cookies Google do mierzenia skuteczności reklam. Zgoda jest dobrowolna. <a href="/polityka-prywatnosci/">Szczegóły</a></p>
+    <div class="consent-actions">
+      <button class="btn btn-ghost btn-sm" type="button" data-consent="denied">Odrzuć</button>
+      <button class="btn btn-primary btn-sm" type="button" data-consent="granted">Akceptuję</button>
+    </div>
+  </div>
+  <script is:inline define:vars={{ tagId: googleTagId, conversion: googleAdsConversion }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    window.__adsConversion = conversion;
+
+    var KEY = 'consent-v1';
+    var bar = document.getElementById('consent-bar');
+    var loaded = false;
+    function apply(choice) {
+      if (choice !== 'granted') return;
+      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' });
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      // Nowy tag Google ma identyfikator GTM-…, starszy AW-… lub G-….
+      var isGtm = tagId.indexOf('GTM-') === 0;
+      s.src = 'https://www.googletagmanager.com/' + (isGtm ? 'gtm.js' : 'gtag/js') + '?id=' + encodeURIComponent(tagId);
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      if (!isGtm) gtag('config', tagId);
+    }
+    var saved = localStorage.getItem(KEY);
+    if (saved) apply(saved); else bar.hidden = false;
+    bar.addEventListener('click', function (e) {
+      var choice = e.target.closest('[data-consent]')?.dataset.consent;
+      if (!choice) return;
+      localStorage.setItem(KEY, choice);
+      bar.hidden = true;
+      if (choice === 'denied' && saved === 'granted') { location.reload(); return; }
+      apply(choice);
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-consent-open]')) return;
+      e.preventDefault();
+      saved = localStorage.getItem(KEY);
+      bar.hidden = false;
+    });
+  </script>
+)}

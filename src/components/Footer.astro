@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, googleTagId } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -12,5 +12,5 @@ const year = new Date().getFullYear();
     <div><h3>firma</h3><ul><li><a href="/#o-mnie">O firmie</a></li><li><a href="/#opieka">Opieka</a></li><li><a href="/#proces">Proces</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/#kontakt">Kontakt</a></li></ul></div>
     <div><h3>dane firmy</h3><p>{site.name}<br><span class="mono">NIP {site.nip}<br>REGON {site.regon}</span></p></div>
   </div>
-  <div class="wrap legal"><span>© {year} {site.name}</span><span><a href="/polityka-prywatnosci/">Polityka prywatności</a></span></div>
+  <div class="wrap legal"><span>© {year} {site.name}</span><span><a href="/polityka-prywatnosci/">Polityka prywatności</a>{googleTagId && <> · <button class="link-btn" type="button" data-consent-open>Ustawienia cookies</button></>}</span></div>
 </footer>
