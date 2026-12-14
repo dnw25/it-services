@@ -4,7 +4,6 @@ export const site = {
   name: 'IT services Dominika Nadia Wojtczak',
   shortName: 'it.services',
   owner: 'Dominika Nadia Wojtczak',
-  legalForm: 'Jednoosobowa działalność gospodarcza',
   city: 'Łódź',
   country: 'PL',
   nip: '728-290-38-91',
