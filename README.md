@@ -66,7 +66,7 @@ i serwuje katalog `dist/` przez Caddy. Konfiguracja w repo:
 Kroki:
 
 1. Railway → New Project → Deploy from GitHub repo → `dnw25/it-services`.
-2. W zakładce **Variables** ustaw `SITE_URL=https://www.dnw-itservices.com` i `PUBLIC_FORM_ENDPOINT`.
+2. W zakładce **Variables** ustaw `SITE_URL=https://itservices-wojtczak.com` i `PUBLIC_FORM_ENDPOINT`.
    Zmienne są potrzebne przy buildzie, więc po zmianie zrób redeploy.
 3. **Settings → Networking**: Generate Domain albo dodaj własną domenę (rekord CNAME u rejestratora).
 
