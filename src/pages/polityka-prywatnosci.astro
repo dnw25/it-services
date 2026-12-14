@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import { site, googleTagId } from '../data/site';
 ---
 <Base title="Polityka prywatności" description="Informacje o przetwarzaniu danych osobowych (RODO).">
   <section class="section page-head">
@@ -26,7 +26,14 @@ import { site } from '../data/site';
       <p>Każdej osobie przysługuje prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz wniesienia sprzeciwu. Można też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
 
       <h2>Pliki cookies</h2>
-      <p>Strona nie używa plików cookies do analityki ani reklam. Czcionki są serwowane z&nbsp;tego samego serwera, bez łączenia z&nbsp;zewnętrznymi usługami.</p>
+      {googleTagId ? (
+        <>
+          <p>Za zgodą osoby odwiedzającej strona używa narzędzi Google (Google Ads i&nbsp;Google Analytics), które zapisują pliki cookies, żeby mierzyć, czy wizyta z&nbsp;reklamy zakończyła się wysłaniem formularza. Podstawą jest zgoda (art. 6 ust. 1 lit. a RODO). Dostawcą jest Google Ireland Limited; dane mogą być przekazywane do USA na podstawie EU-US Data Privacy Framework.</p>
+          <p>Bez zgody kod Google nie jest wczytywany. Zgodę można w&nbsp;każdej chwili wycofać przyciskiem „Ustawienia cookies” w&nbsp;stopce. Wybór jest zapisywany tylko w&nbsp;przeglądarce. Czcionki są serwowane z&nbsp;tego samego serwera.</p>
+        </>
+      ) : (
+        <p>Strona nie używa plików cookies do analityki ani reklam. Czcionki są serwowane z&nbsp;tego samego serwera, bez łączenia z&nbsp;zewnętrznymi usługami.</p>
+      )}
     </div>
   </section>
 </Base>

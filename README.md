@@ -36,6 +36,16 @@ Wymagany Node.js 22.
 Bez endpointu formularz otwiera program pocztowy (jeśli w `site.ts` jest e-mail), a w przeciwnym razie pokazuje
 komunikat „Formularz jest chwilowo niedostępny”.
 
+## Google Ads i śledzenie konwersji
+
+Tag Google włącza się tylko po ustawieniu zmiennych. Bez nich strona nie ładuje kodu Google i nie pokazuje banera cookies.
+
+1. Google Ads → Cele → Konwersje → Nowe działanie → Witryna → konwersja „Wysłanie formularza potencjalnego klienta”, skonfigurowana ręcznie kodem.
+2. Z instrukcji tagu skopiuj identyfikator `AW-…` oraz wartość `send_to` (`AW-…/etykieta`).
+3. Railway → **Variables**: `PUBLIC_GOOGLE_TAG_ID=AW-…` i `PUBLIC_GOOGLE_ADS_CONVERSION=AW-…/etykieta` → **Deploy**.
+
+Kod Google ładuje się dopiero po kliknięciu „Akceptuję” w banerze (Consent Mode v2, domyślnie wszystko odrzucone). Po udanym wysłaniu formularza strona wysyła zdarzenie konwersji i `generate_lead`. Polityka prywatności sama pokazuje akapit o cookies Google, gdy tag jest ustawiony.
+
 ## Do uzupełnienia przed startem ([TBC])
 
 - e-mail, telefon (`src/data/site.ts`)

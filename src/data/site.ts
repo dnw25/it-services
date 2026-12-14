@@ -18,3 +18,9 @@ export const site = {
 // Adres endpointu formularza (np. Formspree, Basin, własne API).
 // Ustaw zmienną PUBLIC_FORM_ENDPOINT w pliku .env albo w hostingu.
 export const formEndpoint: string = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+
+// Google Ads / GA4. Puste = brak tagu i brak banera cookies (strona bez ciasteczek).
+// PUBLIC_GOOGLE_TAG_ID: identyfikator tagu, np. AW-123456789 lub G-XXXXXXX.
+// PUBLIC_GOOGLE_ADS_CONVERSION: "send_to" konwersji formularza, np. AW-123456789/AbCdEfGh.
+export const googleTagId: string = import.meta.env.PUBLIC_GOOGLE_TAG_ID ?? '';
+export const googleAdsConversion: string = import.meta.env.PUBLIC_GOOGLE_ADS_CONVERSION ?? '';

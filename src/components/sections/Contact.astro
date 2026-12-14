@@ -58,6 +58,11 @@ import { site, formEndpoint } from '../../data/site';
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
+      const w = window as any;
+      if (w.gtag) {
+        w.gtag('event', 'generate_lead');
+        if (w.__adsConversion) w.gtag('event', 'conversion', { send_to: w.__adsConversion });
+      }
       show('Wiadomość została wysłana. Odpowiedź przyjdzie w ciągu jednego dnia roboczego.', 'ok');
     } catch {
       show('Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.', 'err');
