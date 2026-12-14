@@ -48,10 +48,6 @@ a{color:inherit}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
 .lead{font-size:1.2rem;color:var(--ink-2);max-width:42ch}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
-.status{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 0;font:400 .85rem var(--mono);color:var(--ink-2)}
-.status li{display:flex;align-items:center;gap:8px;padding-right:16px;margin-right:16px;border-right:1px solid var(--line)}
-.status li:last-child{border:0}
-.led{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(18,161,80,.18)}
 
 .code-window{margin:0;background:var(--dark);color:#E6EDF3;border-radius:8px;overflow:hidden;box-shadow:0 24px 48px -24px rgba(13,17,23,.5);font:400 .9rem/1.7 var(--mono)}
 .cw-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--dark-2);border-bottom:1px solid #2A313C}
@@ -177,7 +173,6 @@ a{color:inherit}
   .portrait{position:static;aspect-ratio:auto;height:240px}
   .footer-grid{grid-template-columns:1fr 1fr}
   .footer-grid>div:first-child,.footer-grid>div:last-child{grid-column:1/-1}
-  .status li{border:0;margin-right:0}
 }
 @media (max-width:480px){
   .company{grid-template-columns:1fr}.company div:nth-child(even){border-right:0}
