@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Polityka prywatności" description="Informacje o przetwarzaniu danych osobowych (RODO).">
+  <section class="section page-head">
+    <div class="wrap prose">
+      <p class="eyebrow">// polityka prywatności</p>
+      <h1>Polityka prywatności</h1>
+      <p class="tbc-inline">[TBC] Wersja robocza – do weryfikacji przed publikacją.</p>
+
+      <h2>Administrator danych</h2>
+      <p>Administratorem danych osobowych jest {site.owner}, prowadząca działalność gospodarczą pod firmą {site.name}, {site.city}, NIP {site.nip}, REGON {site.regon}.
+        {site.email ? <>Kontakt: <a href={`mailto:${site.email}`}>{site.email}</a>.</> : <span class="tbc-inline">[TBC] adres e-mail do kontaktu.</span>}</p>
+
+      <h2>Jakie dane i&nbsp;po co</h2>
+      <p>Przez formularz kontaktowy zbieram imię, adres e-mail i&nbsp;treść wiadomości. Używam ich wyłącznie po to, żeby odpowiedzieć na zapytanie i&nbsp;ewentualnie przygotować ofertę (art. 6 ust. 1 lit. b RODO), a&nbsp;także w&nbsp;celu ewentualnego ustalenia, dochodzenia lub obrony roszczeń (art. 6 ust. 1 lit. f RODO).</p>
+
+      <h2>Jak długo</h2>
+      <p>Dane z&nbsp;zapytań, które nie zakończyły się współpracą, usuwam po 12 miesiącach. Dane klientów przechowuję przez okres wymagany przepisami podatkowymi i&nbsp;rachunkowymi.</p>
+
+      <h2>Komu przekazuję dane</h2>
+      <p>Dane mogą być przetwarzane przez dostawców usług technicznych (hosting strony, obsługa formularza, poczta e-mail) na podstawie umów powierzenia. Nie sprzedaję danych i&nbsp;nie przekazuję ich w&nbsp;celach marketingowych. <span class="tbc-inline">[TBC] nazwy dostawców (hosting, formularz).</span></p>
+
+      <h2>Twoje prawa</h2>
+      <p>Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz wniesienia sprzeciwu. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
+
+      <h2>Pliki cookies</h2>
+      <p>Strona nie używa plików cookies do analityki ani reklam. Czcionki są serwowane z&nbsp;tego samego serwera, bez łączenia z&nbsp;zewnętrznymi usługami.</p>
+    </div>
+  </section>
+</Base>
