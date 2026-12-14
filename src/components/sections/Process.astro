@@ -1,14 +1,25 @@
+---
+const steps = [
+  ['Spotkanie wstępne', 'Rozmowa o celach firmy, zakresie projektu i budżecie.'],
+  ['Ocena i wycena', 'Ocena zakresu, wycena oraz przygotowanie umowy.'],
+  ['Zbieranie wymagań', 'Warsztaty z zespołem klienta: co rozwiązanie ma robić i dla kogo.'],
+  ['Zatwierdzenie wymagań', 'Spisane wymagania akceptuje klient. Na nich opiera się dalsza praca.'],
+  ['Podział na etapy', 'Każdy etap kończy się działającą częścią, którą można sprawdzić.'],
+  ['Testy UAT', 'Testy akceptacyjne po stronie klienta, na jego danych.'],
+  ['Przegląd', 'Omówienie wyników testów i wprowadzenie poprawek.'],
+  ['Utrzymanie', 'Ustalenie zakresu opieki po wdrożeniu, jeśli jest potrzebna.'],
+  ['Uruchomienie', 'Wdrożenie rozwiązania na produkcję.'],
+];
+---
 <section id="proces" class="section dark" aria-labelledby="proc-h">
   <div class="wrap">
     <p class="eyebrow">// proces</p>
-    <h2 id="proc-h">Jak pracujemy, krok po kroku</h2>
-    <ol class="steps">
-      <li><span>01</span><h3>Rozmowa</h3><p>30 minut o&nbsp;Twojej firmie, celu i&nbsp;budżecie.</p></li>
-      <li><span>02</span><h3>Zakres i&nbsp;wycena</h3><p>Lista funkcji, etapy i&nbsp;cena za każdy z&nbsp;nich.</p></li>
-      <li><span>03</span><h3>Prototyp</h3><p>Klikalny projekt ekranów, zanim powstanie kod.</p></li>
-      <li><span>04</span><h3>Programowanie</h3><p>Krótkie etapy, podgląd postępów co tydzień.</p></li>
-      <li><span>05</span><h3>Testy</h3><p>Przeglądarki, dostępność, jakość odpowiedzi AI.</p></li>
-      <li><span>06</span><h3>Start i&nbsp;opieka</h3><p>Publikacja, krótkie szkolenie, wsparcie po starcie.</p></li>
+    <h2 id="proc-h">Jak wygląda projekt</h2>
+    <p class="process-note">Cykl jest dopasowywany do projektu. Przy mniejszych zleceniach część kroków jest łączona.</p>
+    <ol class="cycle">
+      {steps.map(([title, text], i) => (
+        <li><span>{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>
+      ))}
     </ol>
   </div>
 </section>

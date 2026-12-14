@@ -5,24 +5,25 @@ import { site, formEndpoint } from '../../data/site';
   <div class="wrap contact">
     <div>
       <p class="eyebrow">// kontakt</p>
-      <h2 id="kontakt-h">Opisz, czego potrzebujesz</h2>
-      <p class="muted">Wystarczy kilka zdań. Odpiszę w&nbsp;ciągu jednego dnia roboczego z&nbsp;pytaniami albo wstępną wyceną.</p>
+      <h2 id="kontakt-h">Umów konsultację</h2>
+      <p class="muted">Wystarczy kilka zdań o&nbsp;projekcie. Odpowiedź z&nbsp;pytaniami lub propozycją terminu przychodzi w&nbsp;ciągu jednego dnia roboczego.</p>
       <dl class="contact-list">
         {site.email ? <div><dt>e-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
                     : <div class="tbc-inline"><dt>e-mail</dt><dd>[TBC]</dd></div>}
         {site.phone ? <div><dt>telefon</dt><dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></dd></div>
                     : <div class="tbc-inline"><dt>telefon</dt><dd>[TBC]</dd></div>}
-        <div><dt>miasto</dt><dd>{site.city}, pracuję też zdalnie</dd></div>
       </dl>
+      <p class="reach"><span class="mono">&gt;</span> IT services pracuje z&nbsp;klientami w&nbsp;całej Polsce. Spotkania odbywają się lokalnie, a&nbsp;przy większych projektach także w&nbsp;siedzibie klienta.</p>
     </div>
     <form class="form" id="contact-form" method="post" action={formEndpoint || undefined}
           data-endpoint={formEndpoint} data-email={site.email}>
-      <label>Imię<input name="imie" required autocomplete="given-name" maxlength="100"></label>
-      <label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+      <label>Imię i&nbsp;nazwisko<input name="imie" required autocomplete="name" maxlength="100"></label>
+      <label>Firma <span class="opt">(opcjonalnie)</span><input name="firma" autocomplete="organization" maxlength="150"></label>
+      <label>E-mail służbowy<input name="email" type="email" required autocomplete="email" maxlength="200"></label>
       <label>Opis projektu<textarea name="opis" rows="5" required maxlength="5000" placeholder="Np. gabinet, 3 terapeutów, chcemy zapisy online i przypomnienia SMS."></textarea></label>
       <label class="hp" aria-hidden="true">Nie wypełniaj<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
-      <label class="consent"><input type="checkbox" name="zgoda" required> <span>Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zapytanie (<a href="/polityka-prywatnosci/">polityka prywatności</a>).</span></label>
-      <button class="btn btn-primary" type="submit">Wyślij opis projektu</button>
+      <label class="consent"><input type="checkbox" name="zgoda" required> <span>Wyrażam zgodę na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zapytanie (<a href="/polityka-prywatnosci/">polityka prywatności</a>).</span></label>
+      <button class="btn btn-primary" type="submit">Wyślij zapytanie</button>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -42,11 +43,12 @@ import { site, formEndpoint } from '../../data/site';
 
     if (!endpoint) {
       if (email) {
-        const body = `${data.get('opis')}\n\n${data.get('imie')} <${data.get('email')}>`;
+        const body = `${data.get('opis')}\n\n${data.get('imie')}, ${data.get('firma') || ''} <${data.get('email')}>`;
         window.location.href = `mailto:${email}?subject=${encodeURIComponent('Zapytanie ze strony')}&body=${encodeURIComponent(body)}`;
         return;
       }
-      show('Formularz nie jest jeszcze podłączony (brak PUBLIC_FORM_ENDPOINT).', 'err');
+      console.warn('Formularz: brak PUBLIC_FORM_ENDPOINT i adresu e-mail w src/data/site.ts');
+      show('Formularz jest chwilowo niedostępny. Spróbuj ponownie później.', 'err');
       return;
     }
 
@@ -56,7 +58,7 @@ import { site, formEndpoint } from '../../data/site';
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
-      show('Dziękuję! Wiadomość dotarła, odezwę się w ciągu jednego dnia roboczego.', 'ok');
+      show('Wiadomość została wysłana. Odpowiedź przyjdzie w ciągu jednego dnia roboczego.', 'ok');
     } catch {
       show('Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.', 'err');
     } finally {

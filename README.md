@@ -25,10 +25,16 @@ Wymagany Node.js 22.
 | Style | `src/styles/global.css` |
 | Polityka prywatności | `src/pages/polityka-prywatnosci.astro` |
 
-## Formularz kontaktowy
+## Formularz kontaktowy (Formspree)
 
-Ustaw `PUBLIC_FORM_ENDPOINT` (patrz `.env.example`), np. adres formularza z Formspree.
-Bez endpointu formularz otwiera program pocztowy (jeśli w `site.ts` jest e-mail).
+1. Załóż darmowe konto na formspree.io (plan darmowy: do 50 wiadomości miesięcznie).
+2. „New Form” → podaj nazwę i adres e-mail, na który mają przychodzić zapytania.
+3. Skopiuj adres formularza, np. `https://formspree.io/f/abcdwxyz`.
+4. Railway → serwis → **Variables** → `PUBLIC_FORM_ENDPOINT` = ten adres → **Deploy** (zmienna jest wczytywana przy buildzie).
+5. Wyślij testową wiadomość ze strony i potwierdź pierwszy e-mail od Formspree.
+
+Bez endpointu formularz otwiera program pocztowy (jeśli w `site.ts` jest e-mail), a w przeciwnym razie pokazuje
+komunikat „Formularz jest chwilowo niedostępny”.
 
 ## Do uzupełnienia przed startem ([TBC])
 

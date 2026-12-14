@@ -2,22 +2,22 @@
 const base = Astro.url.pathname === '/' ? '' : '/';
 const links = [
   ['uslugi', 'Usługi'],
-  ['realizacje', 'Co buduję'],
+  ['realizacje', 'Projekty'],
   ['opieka', 'Opieka'],
   ['proces', 'Proces'],
-  ['o-mnie', 'O mnie'],
+  ['o-mnie', 'O firmie'],
   ['faq', 'FAQ'],
 ];
 ---
 <header class="site-header" id="top">
   <div class="wrap nav">
-    <a class="logo" href="/" aria-label="IT services – strona główna">
+    <a class="logo" href="/" aria-label="IT services, strona główna">
       <span class="logo-mark">&gt;_</span><span class="logo-text">it.services<small>Dominika Nadia Wojtczak</small></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Główna nawigacja">
       {links.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
-      <a class="btn btn-primary btn-sm" href={`${base}#kontakt`}>Napisz do mnie</a>
+      <a class="btn btn-primary btn-sm" href={`${base}#kontakt`}>Umów konsultację</a>
     </nav>
   </div>
 </header>
