@@ -13,7 +13,7 @@ import { site, formEndpoint } from '../../data/site';
         {site.phone ? <div><dt>telefon</dt><dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></dd></div>
                     : <div class="tbc-inline"><dt>telefon</dt><dd>[TBC]</dd></div>}
       </dl>
-      <p class="reach"><span class="mono">&gt;</span> dnw IT services pracuje z&nbsp;klientami w&nbsp;całej Polsce, także zdalnie. Spotkania mogą odbywać się online lub, przy większych projektach, w&nbsp;siedzibie klienta.</p>
+      <p class="reach"><span class="mono">&gt;</span> Pracujemy z&nbsp;klientami w&nbsp;całej Polsce, także zdalnie. Spotkania mogą odbywać się online lub, przy większych projektach, w&nbsp;siedzibie klienta.</p>
     </div>
     <form class="form" id="contact-form" method="post" action={formEndpoint || undefined}
           data-endpoint={formEndpoint} data-email={site.email}>
