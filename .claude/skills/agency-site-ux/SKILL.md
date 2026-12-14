@@ -10,8 +10,7 @@ service-landing-page patterns. All copy, visuals and branding are original. Also
 the `anti-ai-slop` skill to every page and text.
 
 The site is in **Polish**, for a one-person business: *IT services – Dominika Nadia
-Wojtczak*, Łódź. Voice is "ja" (first person singular), not "we". Honest about being
-a solo developer: that is the selling point (direct contact, no account managers).
+Wojtczak*, working across Poland. See the copy rules below for voice.
 
 ## 1. Page skeleton (service landing page)
 
@@ -51,12 +50,13 @@ IT-studio theme: the site should read as made by a developer, not by a template.
 
 ## 3. Copy rules (Polish)
 
-- First person singular: "Projektuję", "Tworzę", "Pomogę Ci". Address the client as "Ty"/"Twój" (informal, warm) consistently.
-- Benefit first, technology second: "Klienci zarezerwują wizytę online" before "React + Node.js".
-- Short sentences. One idea per paragraph. Avoid buzzword stacks ("innowacyjne, skalowalne, przyszłościowe").
-- Headings carry the keyword: "Tworzenie aplikacji webowych", "Strony internetowe dla firm".
-- Use correct Polish typography: „cudzysłowy", non-breaking space after single-letter words (w, z, i, o, a) where possible, `lang="pl"`.
-- Placeholders that need owner input are marked `[TBC]` and styled visibly so they are not shipped by accident.
+- Position the site as an IT and AI consultancy, not a freelancer page. Lead with doradztwo (analysis, recommendation, plan), then delivery and maintenance.
+- Voice: company or impersonal ("IT services analizuje…", "Klient otrzymuje…"), formal "Państwo" when addressing the reader. No "ja/Ty". Founder bio in third person.
+- Do not imply a team ("my", "nasz zespół", "dziękujemy"): it is a one-person business. No invented clients, numbers or testimonials.
+- No dashes as punctuation (en/em dash or " - "). Use commas, full stops or colons. The legal name "IT services – Dominika Nadia Wojtczak" is the only exception.
+- Benefit first, technology second. Short sentences, concrete nouns, no buzzwords (see `anti-ai-slop`).
+- Correct Polish typography: „cudzysłowy", non-breaking space after single-letter words, `lang="pl"`.
+- Placeholders that need owner input are marked `[TBC]` (shown in dev only).
 
 ## 4. UX and accessibility checklist
 

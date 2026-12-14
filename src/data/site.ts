@@ -13,7 +13,7 @@ export const site = {
   phone: '', // [TBC]
   scholarUrl: 'https://scholar.google.com/citations?user=WjvJ9xsAAAAJ&hl=en',
   description:
-    'Strony internetowe, aplikacje webowe, agenci AI i automatyzacja procesów, dopasowane do Twojej firmy. Łódź.',
+    'Doradztwo IT i AI, agenci AI, automatyzacja procesów i aplikacje webowe dla firm w całej Polsce.',
 };
 
 // Adres endpointu formularza (np. Formspree, Basin, własne API).

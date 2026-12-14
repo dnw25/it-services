@@ -20,7 +20,7 @@ import { site } from '../data/site';
 
 interface Props { title?: string; description?: string; noindex?: boolean }
 const { title, description = site.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Strony, aplikacje i AI dla firm, Łódź`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Doradztwo IT i wdrożenia AI`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const jsonLd = {

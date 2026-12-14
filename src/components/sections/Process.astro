@@ -1,21 +1,21 @@
 ---
 const steps = [
-  ['Spotkanie wstępne', 'Poznaję Twoją firmę, cel projektu i budżet.'],
-  ['Ocena i wycena', 'Oceniam zakres, przygotowuję wycenę i umowę.'],
-  ['Zbieranie wymagań', 'Ustalamy z Tobą i Twoim zespołem, co rozwiązanie ma robić.'],
-  ['Zatwierdzenie wymagań', 'Spisuję wymagania, a Ty je akceptujesz. Na nich opieramy dalszą pracę.'],
-  ['Podział na etapy', 'Dzielę projekt na etapy. Każdy kończy się częścią, którą możesz sprawdzić.'],
-  ['Testy UAT', 'Testujesz rozwiązanie na swoich danych i zgłaszasz uwagi.'],
-  ['Przegląd', 'Omawiamy wyniki testów, a ja wprowadzam poprawki.'],
-  ['Utrzymanie', 'Jeśli potrzebujesz, ustalamy zakres opieki po wdrożeniu.'],
-  ['Uruchomienie', 'Rozwiązanie startuje na produkcji.'],
+  ['Spotkanie wstępne', 'Rozmowa o celach firmy, zakresie projektu i budżecie.'],
+  ['Ocena i wycena', 'Ocena zakresu, wycena oraz przygotowanie umowy.'],
+  ['Zbieranie wymagań', 'Warsztaty z zespołem klienta: co rozwiązanie ma robić i dla kogo.'],
+  ['Zatwierdzenie wymagań', 'Spisane wymagania akceptuje klient. Na nich opiera się dalsza praca.'],
+  ['Podział na etapy', 'Każdy etap kończy się działającą częścią, którą można sprawdzić.'],
+  ['Testy UAT', 'Testy akceptacyjne po stronie klienta, na jego danych.'],
+  ['Przegląd', 'Omówienie wyników testów i wprowadzenie poprawek.'],
+  ['Utrzymanie', 'Ustalenie zakresu opieki po wdrożeniu, jeśli jest potrzebna.'],
+  ['Uruchomienie', 'Wdrożenie rozwiązania na produkcję.'],
 ];
 ---
 <section id="proces" class="section dark" aria-labelledby="proc-h">
   <div class="wrap">
     <p class="eyebrow">// proces</p>
     <h2 id="proc-h">Jak wygląda projekt</h2>
-    <p class="process-note">Cykl dopasowuję do projektu. Przy mniejszych zleceniach część kroków łączę w&nbsp;jeden.</p>
+    <p class="process-note">Cykl jest dopasowywany do projektu. Przy mniejszych zleceniach część kroków jest łączona.</p>
     <ol class="cycle">
       {steps.map(([title, text], i) => (
         <li><span>{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>
