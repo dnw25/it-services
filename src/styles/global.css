@@ -87,9 +87,9 @@ a{color:inherit}
 .tags li{font:400 .75rem var(--mono);color:var(--ink-2)}
 .tags li::before{content:"#";color:var(--accent)}
 
-.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.why .why-list{margin-top:40px}
 .why-list{margin:0;border-top:1px solid var(--ink)}
-.why-list div{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.why-list div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
 .why-list dt{font:500 .9rem var(--mono);color:var(--accent);padding-top:2px}
 .why-list dd{margin:0;color:var(--ink-2)}
 
@@ -164,7 +164,7 @@ a{color:inherit}
   #menu .btn{margin-top:14px}
   .hero{padding:40px 0 64px}
   .hero::after{background:rgba(246,247,249,.8)}
-  .hero-grid,.intro-grid,.about,.contact,.faq,.why{grid-template-columns:1fr;gap:36px}
+  .hero-grid,.intro-grid,.about,.contact,.faq{grid-template-columns:1fr;gap:36px}
   .code-window{font-size:.78rem}
   .section{padding:72px 0}
   .services,.grid-numbered{grid-template-columns:1fr}
