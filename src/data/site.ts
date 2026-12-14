@@ -11,7 +11,7 @@ export const site = {
   regon: '543173220',
   email: '', // [TBC]
   phone: '', // [TBC]
-  scholarUrl: '', // [TBC] link do profilu Google Scholar
+  scholarUrl: 'https://scholar.google.com/citations?user=WjvJ9xsAAAAJ&hl=en',
   description:
     'Strony internetowe, aplikacje webowe, agenci AI i automatyzacja procesów, dopasowane do Twojej firmy. Łódź.',
 };
