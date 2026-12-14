@@ -239,3 +239,4 @@ body[data-env=prod] .tbc-inline{display:none}
 .prose p,.prose li{color:var(--ink-2)}
 .prose .eyebrow{color:var(--accent)}
 .page-head{padding:72px 0 24px}
+.reach{margin-top:20px;font-weight:500}.reach .mono{color:var(--accent);margin-right:6px}

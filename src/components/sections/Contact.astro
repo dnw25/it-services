@@ -12,8 +12,8 @@ import { site, formEndpoint } from '../../data/site';
                     : <div class="tbc-inline"><dt>e-mail</dt><dd>[TBC]</dd></div>}
         {site.phone ? <div><dt>telefon</dt><dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></dd></div>
                     : <div class="tbc-inline"><dt>telefon</dt><dd>[TBC]</dd></div>}
-        <div><dt>miasto</dt><dd>{site.city}, pracuję też zdalnie</dd></div>
       </dl>
+      <p class="reach"><span class="mono">&gt;</span> Pracuję z&nbsp;klientami w&nbsp;całej Polsce. Spotykam się lokalnie, a&nbsp;przy większych projektach przyjeżdżam do klienta na spotkanie na miejscu.</p>
     </div>
     <form class="form" id="contact-form" method="post" action={formEndpoint || undefined}
           data-endpoint={formEndpoint} data-email={site.email}>
