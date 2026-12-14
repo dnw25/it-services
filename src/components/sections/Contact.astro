@@ -46,7 +46,8 @@ import { site, formEndpoint } from '../../data/site';
         window.location.href = `mailto:${email}?subject=${encodeURIComponent('Zapytanie ze strony')}&body=${encodeURIComponent(body)}`;
         return;
       }
-      show('Formularz nie jest jeszcze podłączony (brak PUBLIC_FORM_ENDPOINT).', 'err');
+      console.warn('Formularz: brak PUBLIC_FORM_ENDPOINT i adresu e-mail w src/data/site.ts');
+      show('Formularz jest chwilowo niedostępny. Spróbuj ponownie później.', 'err');
       return;
     }
 
