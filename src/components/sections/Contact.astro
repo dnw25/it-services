@@ -1,0 +1,66 @@
+---
+import { site, formEndpoint } from '../../data/site';
+---
+<section id="kontakt" class="section" aria-labelledby="kontakt-h">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow">// kontakt</p>
+      <h2 id="kontakt-h">Opisz, czego potrzebujesz</h2>
+      <p class="muted">Wystarczy kilka zdań. Odpiszę w&nbsp;ciągu jednego dnia roboczego z&nbsp;pytaniami albo wstępną wyceną.</p>
+      <dl class="contact-list">
+        {site.email ? <div><dt>e-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+                    : <div class="tbc-inline"><dt>e-mail</dt><dd>[TBC]</dd></div>}
+        {site.phone ? <div><dt>telefon</dt><dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></dd></div>
+                    : <div class="tbc-inline"><dt>telefon</dt><dd>[TBC]</dd></div>}
+        <div><dt>miasto</dt><dd>{site.city}, pracuję też zdalnie</dd></div>
+      </dl>
+    </div>
+    <form class="form" id="contact-form" method="post" action={formEndpoint || undefined}
+          data-endpoint={formEndpoint} data-email={site.email}>
+      <label>Imię<input name="imie" required autocomplete="given-name" maxlength="100"></label>
+      <label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+      <label>Opis projektu<textarea name="opis" rows="5" required maxlength="5000" placeholder="Np. gabinet, 3 terapeutów, chcemy zapisy online i przypomnienia SMS."></textarea></label>
+      <label class="hp" aria-hidden="true">Nie wypełniaj<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input type="checkbox" name="zgoda" required> <span>Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zapytanie (<a href="/polityka-prywatnosci/">polityka prywatności</a>).</span></label>
+      <button class="btn btn-primary" type="submit">Wyślij opis projektu</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = form.querySelector('.form-status') as HTMLElement;
+  const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+  const show = (text: string, kind: 'ok' | 'err') => { status.textContent = text; status.dataset.kind = kind; };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (data.get('_gotcha')) return; // bot
+    const { endpoint, email } = form.dataset;
+
+    if (!endpoint) {
+      if (email) {
+        const body = `${data.get('opis')}\n\n${data.get('imie')} <${data.get('email')}>`;
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent('Zapytanie ze strony')}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      show('Formularz nie jest jeszcze podłączony (brak PUBLIC_FORM_ENDPOINT).', 'err');
+      return;
+    }
+
+    button.disabled = true;
+    show('Wysyłam…', 'ok');
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      show('Dziękuję! Wiadomość dotarła, odezwę się w ciągu jednego dnia roboczego.', 'ok');
+    } catch {
+      show('Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.', 'err');
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

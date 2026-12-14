@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo light" href="/"><span class="logo-mark">&gt;_</span><span class="logo-text">it.services<small>{site.owner}</small></span></a>
+      <p class="muted">Strony, aplikacje webowe, agenci AI i&nbsp;automatyzacja dla małych firm.</p>
+    </div>
+    <div><h3>usługi</h3><ul><li><a href="/#uslugi">Strony internetowe</a></li><li><a href="/#uslugi">Aplikacje webowe</a></li><li><a href="/#uslugi">Agenci AI</a></li><li><a href="/#uslugi">Automatyzacja</a></li></ul></div>
+    <div><h3>firma</h3><ul><li><a href="/#o-mnie">O mnie</a></li><li><a href="/#opieka">Opieka</a></li><li><a href="/#proces">Proces</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/#kontakt">Kontakt</a></li></ul></div>
+    <div><h3>dane firmy</h3><p>{site.name}<br>{site.legalForm}<br>{site.city}<br><span class="mono">NIP {site.nip}<br>REGON {site.regon}</span></p></div>
+  </div>
+  <div class="wrap legal"><span>© {year} {site.name}</span><span><a href="/polityka-prywatnosci/">Polityka prywatności</a></span></div>
+</footer>

@@ -1,0 +1,40 @@
+---
+import { site } from '../../data/site';
+---
+<section id="o-mnie" class="section alt" aria-labelledby="omnie-h">
+  <div class="wrap about">
+    <div class="portrait" role="img" aria-label="Miejsce na zdjęcie">
+      <span class="mono tbc-inline">[TBC] zdjęcie</span>
+      <b>DNW</b>
+      <span class="mono">Łódź</span>
+    </div>
+    <div>
+      <p class="eyebrow">// o mnie</p>
+      <h2 id="omnie-h">Dominika Nadia Wojtczak</h2>
+      <p class="role">AI, uczenie maszynowe, full-stack</p>
+      <p>Od 8 lat pracuję w&nbsp;IT: przy sztucznej inteligencji, uczeniu maszynowym i&nbsp;jako full-stack developerka. Od ponad 3 lat działam jako konsultantka – pomagam firmom zamieniać pomysły w&nbsp;działające systemy.</p>
+      <p>Doktorat z&nbsp;informatyki obroniłam na University of Bristol, a&nbsp;magisterium (MSc) zrobiłam na University of Bath. Teraz mieszkam w&nbsp;Polsce i&nbsp;prowadzę IT services z&nbsp;Łodzi.</p>
+      <dl class="facts">
+        <div><dt>8 lat</dt><dd>w&nbsp;IT, AI i&nbsp;ML</dd></div>
+        <div><dt>3+ lata</dt><dd>w&nbsp;consultingu</dd></div>
+        <div><dt>PhD</dt><dd>informatyka, University of Bristol</dd></div>
+        <div><dt>MSc</dt><dd>University of Bath</dd></div>
+      </dl>
+      {site.scholarUrl
+        ? <p><a class="scholar" href={site.scholarUrl} rel="noopener" target="_blank">Publikacje w&nbsp;Google Scholar →</a></p>
+        : <p class="tbc-inline">[TBC] link do profilu Google Scholar</p>}
+      <ul class="values">
+        <li>Rozmawiasz z&nbsp;osobą, która pisze kod.</li>
+        <li>Powiem, jeśli da się taniej albo prościej.</li>
+        <li>Wycena i&nbsp;harmonogram na piśmie, przed startem.</li>
+      </ul>
+      <dl class="company">
+        <div><dt>firma</dt><dd>{site.name}</dd></div>
+        <div><dt>forma</dt><dd>{site.legalForm}</dd></div>
+        <div><dt>siedziba</dt><dd>{site.city}</dd></div>
+        <div><dt>nip</dt><dd>{site.nip}</dd></div>
+        <div><dt>regon</dt><dd>{site.regon}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
