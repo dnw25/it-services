@@ -76,7 +76,7 @@ a{color:inherit}
 .services article{padding:28px 28px 8px 0}
 .services article+article{padding-left:28px;border-left:1px solid var(--line)}
 .services p{color:var(--ink-2)}
-.spec{font:400 .82rem var(--mono);color:var(--ink)!important;padding-top:12px;border-top:1px dashed var(--line)}
+.example{font-size:.92rem;padding-top:12px;border-top:1px dashed var(--line)}
 .inline-cta{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:20px 24px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
 .inline-cta p{margin:0;font-weight:500}.inline-cta .mono{color:var(--accent);margin-right:6px}
 

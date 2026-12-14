@@ -1,7 +1,7 @@
-// Dane firmy i ustawienia strony – jedno miejsce do edycji.
+// Dane firmy i ustawienia strony, jedno miejsce do edycji.
 // Pola z wartością "" są do uzupełnienia ([TBC]); puste pola są ukrywane na stronie.
 export const site = {
-  name: 'IT services – Dominika Nadia Wojtczak',
+  name: 'IT services Dominika Nadia Wojtczak',
   shortName: 'it.services',
   owner: 'Dominika Nadia Wojtczak',
   legalForm: 'Jednoosobowa działalność gospodarcza',
