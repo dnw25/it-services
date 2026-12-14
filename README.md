@@ -39,9 +39,22 @@ Bez endpointu formularz otwiera program pocztowy (jeśli w `site.ts` jest e-mail
 
 Wyszukaj w kodzie: `grep -rn TBC src`
 
-## Wdrożenie
+## Wdrożenie (Railway)
 
-Dowolny hosting statyczny (Netlify, Vercel, Cloudflare Pages): komenda `npm run build`, katalog `dist/`.
+Railway buduje stronę przez Railpack: wykrywa statyczne Astro, uruchamia `npm run build`
+i serwuje katalog `dist/` przez Caddy. Konfiguracja w repo:
+
+- `railway.json` – wymusza builder Railpack,
+- `Staticfile` – `index_fallback: false`, żeby nieistniejące adresy zwracały `404.html`.
+
+Kroki:
+
+1. Railway → New Project → Deploy from GitHub repo → `dnw25/it-services`.
+2. W zakładce **Variables** ustaw `SITE_URL` (docelowa domena) i `PUBLIC_FORM_ENDPOINT`.
+   Zmienne są potrzebne przy buildzie, więc po zmianie zrób redeploy.
+3. **Settings → Networking**: Generate Domain albo dodaj własną domenę (rekord CNAME u rejestratora).
+
+Każdy push do `main` uruchamia nowy deploy.
 
 ## Zasady projektu
 
